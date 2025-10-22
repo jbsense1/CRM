@@ -1,0 +1,119 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Customer model
+model Customer {
+  id          String   @id @default(uuid())
+  name        String
+  email       String
+  phone       String
+  company     String?
+  title       String?
+  address     String?
+  industry    String   @default("General")
+  website     String?
+  notes       String?
+  status      String   @default("Lead")
+  source      String   @default("Manual")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  interactions Interaction[]
+  deals       Deal[]
+  tasks       Task[]
+  properties  Property[]
+  reservations Reservation[]
+}
+
+// Interaction model
+model Interaction {
+  id          String   @id @default(uuid())
+  customerId  String
+  customer    Customer @relation(fields: [customerId], references: [id])
+  type        String
+  subject     String
+  notes       String
+  date        DateTime @default(now())
+  duration    Int      @default(0)
+  outcome     String
+}
+
+// Deal model
+model Deal {
+  id          String   @id @default(uuid())
+  customerId  String
+  customer    Customer @relation(fields: [customerId], references: [id])
+  name        String
+  value       Float    @default(0)
+  stage       String   @default("Prospecting")
+  probability Int      @default(0)
+  closeDate   DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Task model
+model Task {
+  id          String   @id @default(uuid())
+  customerId  String
+  customer    Customer @relation(fields: [customerId], references: [id])
+  title       String
+  description String?
+  dueDate     DateTime?
+  priority    String   @default("Medium")
+  status      String   @default("Pending")
+  assignedTo  String   @default("Unassigned")
+  createdAt   DateTime @default(now())
+}
+
+// Campaign model
+model Campaign {
+  id             String   @id @default(uuid())
+  name           String
+  type           String   @default("Email")
+  startDate      DateTime?
+  endDate        DateTime?
+  budget         Float    @default(0)
+  status         String   @default("Planning")
+  leadsGenerated Int      @default(0)
+  conversions    Int      @default(0)
+}
+
+// Property model (Real Estate)
+model Property {
+  id          String   @id @default(uuid())
+  customerId  String
+  customer    Customer @relation(fields: [customerId], references: [id])
+  address     String
+  type        String   @default("Residential")
+  price       Float    @default(0)
+  bedrooms    Int      @default(0)
+  bathrooms   Int      @default(0)
+  squareFeet  Int      @default(0)
+  status      String   @default("Available")
+  listingDate DateTime @default(now())
+}
+
+// Reservation model (Restaurant)
+model Reservation {
+  id             String   @id @default(uuid())
+  customerId     String
+  customer       Customer @relation(fields: [customerId], references: [id])
+  date           DateTime
+  time           String
+  partySize      Int      @default(2)
+  table          String   @default("Unassigned")
+  specialRequests String?
+  status         String   @default("Pending")
+}

@@ -1,0 +1,223 @@
+# CRM System Installation Guide
+
+This document provides step-by-step instructions for installing and running the CRM system.
+
+## System Requirements
+
+1. **Node.js** (version 16 or higher)
+2. **npm** (comes with Node.js)
+3. **Git** (optional, for version control)
+4. **Internet connection** (for downloading dependencies)
+
+## Prerequisites Installation
+
+### 1. Install Node.js
+- Visit https://nodejs.org/
+- Download and install the LTS version (recommended)
+- This will also install npm
+
+### 2. Verify Installation
+Open a terminal/command prompt and run:
+```
+node --version
+npm --version
+```
+
+## Backend Setup
+
+### 1. Navigate to Backend Directory
+```
+cd crm-backend
+```
+
+### 2. Install Backend Dependencies
+```
+npm install
+```
+
+This will install the following packages:
+- express: Web framework
+- cors: Cross-origin resource sharing
+- body-parser: Parse incoming request bodies
+- uuid: Generate unique IDs
+- prisma: Database toolkit
+- @prisma/client: Prisma client for database operations
+- dotenv: Environment variable loader
+
+### 3. Database Configuration
+The system is already configured to use a Neon PostgreSQL database with the connection string in the `.env` file:
+
+endeze aynet ke Neondb wesdachu ketetut crm-backend/.env west```
+DATABASE_URL='postgresql://neondb_owner:npg_JDcASWhKZg21@ep-late-queen-a4jriglp-pooler.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require'
+```
+
+### 4. Run Database Migrations
+```
+npx prisma migrate dev
+```
+
+### 5. Start Backend Server
+```
+npm start
+```
+Or for development with auto-restart:
+```
+npm run dev
+```
+
+The backend will run on port 5000.
+
+## Frontend Setup
+
+### 1. Navigate to Frontend Directory
+In a new terminal window:
+```
+cd crm-frontend
+```
+
+### 2. Install Frontend Dependencies
+```
+npm install
+```
+
+This will install the following packages:
+- react: UI library
+- react-dom: React DOM renderer
+- react-scripts: Build scripts and configuration
+- react-router-dom: Routing for React applications
+- chart.js: Charting library
+- react-chartjs-2: React wrapper for Chart.js
+- axios: HTTP client
+
+### 3. Start Frontend Server
+```
+npm start
+```
+
+The frontend will run on port 3000 and automatically open in your browser.
+
+## Running Both Servers Together
+
+### Option 1: Using Provided Scripts
+From the main CRM directory:
+```
+# Start backend server
+start-backend.bat
+
+# Start frontend server (in a new terminal)
+start-frontend.bat
+
+# Or start both at once
+start-all.bat
+```
+
+### Option 2: Manual Start
+1. Open terminal 1:
+```
+cd crm-backend
+npm start
+```
+
+2. Open terminal 2:
+```
+cd crm-frontend
+npm start
+```
+
+## Accessing the Application
+
+Once both servers are running:
+- Open your browser
+- Navigate to http://localhost:3000
+- The CRM application should load
+
+## Populating Sample Data
+
+To add sample data to the database:
+```
+cd crm-backend
+node sample-data.js
+```
+
+## Troubleshooting
+
+### Common Issues:
+
+1. **Port already in use**:
+   - Stop any existing Node.js processes
+   - Or change the port in server.js
+
+2. **Database connection errors**:
+   - Verify the DATABASE_URL in .env is correct
+   - Check internet connection
+
+3. **Dependency installation errors**:
+   - Clear npm cache: `npm cache clean --force`
+   - Delete node_modules folders and package-lock.json files
+   - Run `npm install` again
+
+4. **Permission errors**:
+   - Run terminal as administrator (Windows)
+   - Use sudo (Mac/Linux)
+
+### Useful Commands:
+
+- Check running processes: `netstat -ano | findstr :5000` (Windows) or `lsof -i :5000` (Mac/Linux)
+- Kill process: `taskkill /PID <process_id> /F` (Windows) or `kill -9 <process_id>` (Mac/Linux)
+
+## Project Structure
+
+```
+CRM/
+├── crm-backend/
+│   ├── services/
+│   ├── prisma/
+│   ├── server.js
+│   ├── package.json
+│   └── .env
+└── crm-frontend/
+    ├── src/
+    ├── public/
+    ├── package.json
+    └── README.md
+```
+
+## Technology Stack
+
+### Backend:
+- Node.js with Express
+- Prisma ORM with PostgreSQL
+- RESTful API architecture
+
+### Frontend:
+- React with React Router
+- Chart.js for data visualization
+- Responsive CSS design
+
+## Features Included
+
+1. Customer Management
+2. Deal/Pipeline Tracking
+3. Task Management
+4. Campaign Management
+5. Industry-specific modules:
+   - Real Estate Properties
+   - Restaurant Reservations
+6. Analytics Dashboard
+7. Search Functionality
+8. Data Visualization
+
+## Support
+
+For any issues or questions, please check:
+1. The README.md files in each directory
+2. Package documentation on npmjs.com
+3. Official documentation for:
+   - React: https://reactjs.org/
+   - Express: https://expressjs.com/
+   - Prisma: https://pris.ly/docs
+   - Chart.js: https://www.chartjs.org/docs/
+
+## License
+
+This project is for internal use only. All rights reserved.
